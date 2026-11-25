@@ -671,6 +671,7 @@
       <input type="text" name="ticket_deliverer_relation" placeholder="관계 (예: 신랑 친구)" style="margin-bottom:8px;">
       <input type="text" name="ticket_deliverer_name" placeholder="성함" style="margin-bottom:8px;">
       <input type="tel" name="ticket_deliverer_phone" placeholder="010-0000-0000" maxlength="13">
+      <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:6px;">* 본식 당일, 준비하신 식권을 축의대에서 하객 분들께 나눠드릴 수 있도록 저희에게 전달해주실 분을 지정해 작성해주세요.</div>
     </div>
     <div class="field"><label class="flabel">모바일 청첩장 주소</label><input type="text" name="mobile_invitation_url" placeholder="예: https://www.mcard.co.kr/..."></div>
     <div class="field">
@@ -859,22 +860,9 @@
     </div>
   </div>
 
-  <!-- 13 예식 안내문 제작 여부 -->
+  <!-- 13 동의 및 확인 -->
   <div class="section">
-    <div class="sec-head"><div class="sec-num">13</div><svg class="sec-icon"><use href="#i-info"/></svg><div class="sec-title">예식 안내문 이미지 제작 여부 (양측 모두 무료)</div></div>
-    <div class="field">
-      <div class="choices">
-        <div class="chip block"><input type="radio" name="guide_doc" id="gd1" value="계약 측만 제작"><label for="gd1">계약 측만 제작</label></div>
-        <div class="chip block"><input type="radio" name="guide_doc" id="gd2" value="양측 모두 제작"><label for="gd2">양측 모두 제작</label></div>
-        <div class="chip block"><input type="radio" name="guide_doc" id="gd3" value="제작하지 않음"><label for="gd3">제작하지 않음</label></div>
-      </div>
-      <div class="sec-note" style="margin:8px 0 0 0;">📌 한측 계약시에도 원하시는 경우, 양측 모두 제작해 드립니다.</div>
-    </div>
-  </div>
-
-  <!-- 14 동의 및 확인 -->
-  <div class="section">
-    <div class="sec-head"><div class="sec-num">14</div><svg class="sec-icon"><use href="#i-check"/></svg><div class="sec-title">동의 및 확인</div></div>
+    <div class="sec-head"><div class="sec-num">13</div><svg class="sec-icon"><use href="#i-check"/></svg><div class="sec-title">동의 및 확인</div></div>
     <div class="agree-box">
       위 내용은 사실과 다름없으며, 모먼트웍스의 원활한 서비스 제공을 위해 작성하였습니다.
       <div class="agree-check">
@@ -1135,7 +1123,7 @@ function label(name){
     emg_1_relation:'비상연락 1순위 - 관계', emg_1_name:'비상연락 1순위 - 성함', emg_1_phone:'비상연락 1순위 - 연락처',
     emg_2_relation:'비상연락 2순위 - 관계', emg_2_name:'비상연락 2순위 - 성함', emg_2_phone:'비상연락 2순위 - 연락처',
     photo_consent:'서비스 전 과정 촬영 동의',
-    guide_doc:'예식 안내문 제작 여부', contractor_name:'계약자 성함'
+    contractor_name:'계약자 성함'
   };
   return map[name] || name;
 }
@@ -1152,8 +1140,7 @@ const SECTIONS = [
   ['10. 당일 일정',['sch_mw_arrive']],
   ['11. 긴급상황 대응',['emg_1_relation','emg_1_name','emg_1_phone','emg_2_relation','emg_2_name','emg_2_phone']],
   ['12. 사진 및 영상촬영',['photo_consent']],
-  ['13. 예식 안내문 제작 여부',['guide_doc']],
-  ['14. 동의 및 확인',['contractor_name']]
+  ['13. 동의 및 확인',['contractor_name']]
 ];
 
 function buildSummary(){
@@ -1202,29 +1189,6 @@ function showToast(msg){
 const STORAGE_KEY = 'mw_survey_draft_v1';
 
 // ====== Google Apps Script 연동 설정 ======
-
-/* ===== 제출 시 축의금 관리 시스템으로 설정서 자동 전달 (예식일 + 신랑/신부 성함으로 행사와 자동 매칭) ===== */
-const MW_SB_URL = 'https://mvcwqdrsyfzmypwivxfz.supabase.co';
-const MW_SB_KEY = 'sb_publishable_qTflSqaZpSp9_VYiuyzD3g_O7qsFXwY';
-// 축의대 운영에 필요한 항목만 전달 (신랑·신부 연락처, 계약자 성함 등은 보내지 않음)
-const MW_INBOX_KEYS = ['groom_name','bride_name','wedding_date','wedding_time','venue_name','hall_name',
-  'relation_type','relation_type_etc','agency_awareness','money_op','transfer_yn','groom_account','bride_account','refund_way','refund_way_etc',
-  'ticket_paid_way','ticket_paid_way_etc',
-  'vip_yn','vip_name','vip_relation','vip_contact','vip_memo',
-  'info_parking_way','info_parking_time','info_atm','info_hall','info_bride_room','info_meal_time','info_child_ticket'];
-function pushSetupToMomentWorks(){
-  try{
-    const all = collectFormData(), data = {};
-    MW_INBOX_KEYS.forEach(k=>{ if(all[k] !== undefined) data[k] = all[k]; });
-    fetch(MW_SB_URL + '/rest/v1/rpc/submit_setup_inbox', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json', 'apikey':MW_SB_KEY, 'Authorization':'Bearer ' + MW_SB_KEY },
-      body: JSON.stringify({ p_data: data }),
-      keepalive: true
-    }).catch(e=>console.warn('축의금 시스템 전달 실패(제출에는 영향 없음)', e));
-  }catch(e){ console.warn('축의금 시스템 전달 준비 실패(제출에는 영향 없음)', e); }
-}
-
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzgy0MsopPhXo2y4idf8Y-lRMIv-tY5FWs-bfAJR3XTVWgN-oUDCivDKVwPCDaXna5qNQ/exec';
 
 // 예식 시작시간: 시·분(24시간제) select 값을 조합해 hidden input(wedding_time)에 반영
@@ -1597,7 +1561,6 @@ document.getElementById('submitContractBtn').addEventListener('click', async () 
         console.log(result);
 
         if (result.success) {
-            pushSetupToMomentWorks();   // 축의금 관리 시스템에 자동 전달 (실패해도 제출은 정상 완료)
             alert('설정서 제출이 완료되었습니다.');
             localStorage.removeItem(STORAGE_KEY);
             form.reset();
