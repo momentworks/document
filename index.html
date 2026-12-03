@@ -369,6 +369,32 @@
   .agree-check input{width:20px;height:20px;accent-color:var(--rosegold);}
   .agree-check label{font-size:14.5px;color:var(--ink);font-weight:600;cursor:pointer;}
 
+  .agree-checks{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;}
+  .agree-checks .agree-check{margin-top:0;}
+  .privacy-box{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:var(--ink);margin-bottom:12px;}
+  .privacy-box .pv-h{font-weight:700;color:var(--rosegold-deep);margin-top:10px;}
+  .privacy-box .pv-h:first-child{margin-top:0;}
+  .privacy-box .pv-b{color:var(--ink-soft);}
+  .confirm-box{border:1px solid var(--rosegold);border-radius:8px;background:var(--ivory-deep);padding:10px 12px;margin:8px 0 14px;}
+  .confirm-box.is-disabled{opacity:.5;}
+  .confirm-box .agree-check{margin-top:0;align-items:flex-start;}
+  .confirm-box .agree-check input{margin-top:2px;flex-shrink:0;}
+  .confirm-box .agree-check label{font-size:13px;line-height:1.5;}
+  .is-missing{outline:2px solid #D9534F;outline-offset:3px;border-radius:10px;}
+  .mm-overlay{position:fixed;inset:0;background:rgba(40,30,25,.55);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;}
+  .mm-overlay.show{display:flex;}
+  .mm-card{background:var(--white);border-radius:16px;width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden;}
+  .mm-title{font-size:16px;font-weight:700;color:var(--ink);padding:18px 18px 4px;}
+  .mm-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.55;padding:0 18px 10px;}
+  .mm-warn{font-size:12.5px;font-weight:700;color:#C0392B;line-height:1.55;padding:0 18px 10px;}
+  .mm-list{overflow-y:auto;padding:0 18px 8px;flex:1;border-top:1px solid var(--line);}
+  .mm-sec{font-size:12px;font-weight:700;color:var(--rosegold-deep);margin:12px 0 4px;}
+  .mm-item{font-size:13px;color:var(--ink);line-height:1.5;padding:3px 0 3px 14px;position:relative;}
+  .mm-item::before{content:"•";position:absolute;left:2px;color:#C0392B;}
+  .mm-item small{color:var(--ink-soft);font-size:11.5px;}
+  .mm-actions{padding:12px 18px 16px;border-top:1px solid var(--line);}
+  .mm-btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--rosegold),var(--rosegold-deep));cursor:pointer;}
+
   /* Footer submit bar */
   .submit-bar{
     position:static;width: 100%;margin-top: 30px;
@@ -570,6 +596,19 @@
       </div>
       <div class="etc-input"><input type="text" name="relation_type_etc" placeholder="기타 내용을 입력해주세요"></div>
     </div>
+    <div class="field">
+      <label class="flabel">가방순이 동행 여부</label>
+      <div class="choices">
+        <div class="chip"><input type="radio" name="bag_helper_yn" id="bh1" value="있음"><label for="bh1">있음</label></div>
+        <div class="chip"><input type="radio" name="bag_helper_yn" id="bh2" value="없음"><label for="bh2">없음</label></div>
+      </div>
+      <div class="subfield-group" id="bagHelperBody">
+        <label class="flabel">가방순이 정보 (동행 시 작성)</label>
+        <input type="text" name="bag_helper_name" placeholder="성함" style="margin-bottom:8px;">
+        <input type="text" name="bag_helper_relation" placeholder="신부님과의 관계 (예: 신부 친구)" style="margin-bottom:8px;">
+        <input type="tel" name="bag_helper_phone" placeholder="010-0000-0000" maxlength="13">
+      </div>
+    </div>
   </div>
 
   <!-- 04 축의금 정리방식 -->
@@ -617,6 +656,7 @@
         <div class="chip block"><input type="radio" name="ticket_prepared" id="tp1" value="준비 완료했어요."><label for="tp1">준비 완료했어요.</label></div>
         <div class="chip block"><input type="radio" name="ticket_prepared" id="tp2" value="아직 준비하지 않았어요."><label for="tp2">아직 준비하지 않았어요.</label></div>
         <div class="chip block"><input type="radio" name="ticket_prepared" id="tp3" value="준비 예정이며, 제작 서비스를 알아보고 싶어요."><label for="tp3">준비 예정이며, 제작 서비스를 알아보고 싶어요.</label></div>
+        <div class="chip block"><input type="radio" name="ticket_prepared" id="tp4" value="식권을 사용하지 않아요.(동시예식 등)"><label for="tp4">식권을 사용하지 않아요.(동시예식 등)</label></div>
       </div>
     </div>
     <div id="ticketServiceBody">
@@ -647,7 +687,7 @@
         <label class="flabel">필요한 식권 수량</label>
         <input type="text" name="ticket_order_qty" inputmode="numeric" placeholder="매">
       </div>
-      <div class="field">
+      <div class="field" data-optional="1">
         <label class="flabel">원하는 디자인 또는 요청사항 (선택)</label>
         <div class="choices">
           <div class="chip block"><input type="radio" name="ticket_design_pref" id="tdp1" value="프리미엄 기본 디자인"><label for="tdp1">프리미엄 기본 디자인</label></div>
@@ -665,6 +705,13 @@
     <div class="row2">
       <div class="field"><label class="flabel">배정 식권수량 (신부측 대인)</label><input type="text" name="ticket_adult_bride" placeholder="매"></div>
       <div class="field"><label class="flabel">배정 식권수량 (신부측 소인)</label><input type="text" name="ticket_child_bride" placeholder="매"></div>
+    </div>
+    <div class="sec-note">📌 정확한 식권 수량 확인 및 상호 대조를 위해 식권에 사전 넘버링 후 전달 부탁드립니다. 😊<br><br>준비하신 식권 매수와 실제 전달 수량이 다른 경우(업체에서 여분 제공, 가족용 식권 별도 보관 등)가 있습니다. 수량 차이 및 누락 여부를 정확히 확인하기 위한 절차이오니 협조 부탁드립니다.</div>
+    <div class="confirm-box" id="ticketNumberingBox">
+      <div class="agree-check">
+        <input type="checkbox" name="ticket_numbering_check" id="ticketNumberingCheck" value="확인함">
+        <label for="ticketNumberingCheck">운영 예정인 식권의 실제 수량을 파악하여, 식권에 사전 넘버링 후 전달하겠습니다. (확인)</label>
+      </div>
     </div>
     <div class="field">
       <label class="flabel">본식 당일 식권 전달해주시는 분</label>
@@ -860,14 +907,38 @@
     </div>
   </div>
 
-  <!-- 13 동의 및 확인 -->
+  <!-- 13 개인정보 활용 동의 -->
   <div class="section">
-    <div class="sec-head"><div class="sec-num">13</div><svg class="sec-icon"><use href="#i-check"/></svg><div class="sec-title">동의 및 확인</div></div>
+    <div class="sec-head"><div class="sec-num">13</div><svg class="sec-icon"><use href="#i-info"/></svg><div class="sec-title">개인정보 활용 동의</div></div>
+    <div class="privacy-box">
+      <div class="pv-h">1. 수집·이용 목적</div>
+      <div class="pv-b">축의대 대행 서비스 계약 이행 및 예식 당일 운영(식권 배부, 축의금 접수·인계, 비상 연락, 촬영·실시간 영상 중계, 예식 안내문 제작 등)</div>
+      <div class="pv-h">2. 수집 항목</div>
+      <div class="pv-b">본 설정서에 작성하신 신랑·신부 및 혼주, 식권 전달자, 인계 받으실 분, 비상연락처, 가방순이, VIP 명단 등의 성함·관계·연락처, 현장 계좌이체 이용 시 계좌 정보</div>
+      <div class="pv-h">3. 보유·이용 기간</div>
+      <div class="pv-b">서비스 제공 완료 및 사후 문의 대응에 필요한 기간까지 보관 후 지체 없이 파기합니다. (관련 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관)</div>
+      <div class="pv-h">4. 동의 거부 권리 및 불이익</div>
+      <div class="pv-b">동의를 거부하실 수 있으나, 동의하지 않으시면 서비스 제공을 위한 운영 설정서를 제출하실 수 없습니다.</div>
+      <div class="pv-h">5. 제3자 정보 입력 안내</div>
+      <div class="pv-b">혼주·전달자 등 다른 분의 정보를 입력하실 경우, 해당 분께 사전에 안내해 주시기 바랍니다.</div>
+    </div>
+    <div class="agree-box">
+      위 개인정보 수집·이용에 동의하십니까?
+      <div class="agree-checks">
+        <div class="agree-check"><input type="checkbox" name="privacy_agree" id="privacyAgree" value="동의함"><label for="privacyAgree">동의함</label></div>
+        <div class="agree-check"><input type="checkbox" name="privacy_disagree" id="privacyDisagree" value="동의 안함"><label for="privacyDisagree">동의 안함</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 동의 및 확인 -->
+  <div class="section">
+    <div class="sec-head"><div class="sec-num">14</div><svg class="sec-icon"><use href="#i-check"/></svg><div class="sec-title">동의 및 확인</div></div>
     <div class="agree-box">
       위 내용은 사실과 다름없으며, 모먼트웍스의 원활한 서비스 제공을 위해 작성하였습니다.
-      <div class="agree-check">
-        <input type="checkbox" name="final_agree" id="finalAgree">
-        <label for="finalAgree">동의함</label>
+      <div class="agree-checks">
+        <div class="agree-check"><input type="checkbox" name="final_agree" id="finalAgree"><label for="finalAgree">동의함</label></div>
+        <div class="agree-check"><input type="checkbox" name="final_disagree" id="finalDisagree"><label for="finalDisagree">동의 안함</label></div>
       </div>
     </div>
     <div class="field" style="margin-top:14px;"><label class="flabel">계약자 성함</label><input type="text" name="contractor_name" placeholder="계약자 성함 입력"></div>
@@ -927,6 +998,7 @@ const CONDITIONAL_GROUPS = {
   transfer_yn:{ negative:'아니오', targets:['input[name="groom_account"]','input[name="bride_account"]'], dimEl:()=>document.querySelector('#surveyForm input[name="transfer_yn"]').closest('.field').querySelector('.subfield-group') },
   gift_yn:{ negative:'없음', targets:['input[name="gift_type"]','input[name="gift_place"]','input[name="gift_target"]','input[name="gift_criteria"]','textarea[name="gift_script"]'], dimEl:()=>document.getElementById('giftBody') },
   vip_yn:{ negative:'없음', targets:['#vipTable input','#addVipRow'], dimEl:()=>document.getElementById('vipBody') },
+  bag_helper_yn:{ negative:'없음', targets:['input[name="bag_helper_name"]','input[name="bag_helper_relation"]','input[name="bag_helper_phone"]'], dimEl:()=>document.getElementById('bagHelperBody') },
 };
 
 function applyConditionalGroup(name){
@@ -944,12 +1016,16 @@ function applyConditionalGroup(name){
 function applyTicketServiceToggle(){
   const prep = form.querySelector('input[name="ticket_prepared"]:checked');
   const apply = form.querySelector('input[name="ticket_order_apply"]:checked');
-  const done = !!(prep && prep.value === '준비 완료했어요.');
+  const noTicket = !!(prep && prep.value.indexOf('식권을 사용하지') === 0);
+  const done = !!(prep && prep.value === '준비 완료했어요.') || noTicket;
   const self = !!(apply && apply.value === '아니요, 직접 준비할게요.');
   form.querySelectorAll('input[name="ticket_order_apply"]').forEach(el=>{ el.disabled = done; });
   form.querySelectorAll('input[name="ticket_order_qty"], input[name="ticket_design_pref"]').forEach(el=>{ el.disabled = done || self; });
   const svc = document.getElementById('ticketServiceBody'); if(svc) svc.classList.toggle('is-disabled', done);
   const ord = document.getElementById('ticketOrderBody'); if(ord) ord.classList.toggle('is-disabled', done || self);
+  // 넘버링 확인 체크박스는 항상 체크 가능 (식권을 사용하지 않는 경우에만 필수에서 제외)
+  const nChk = document.getElementById('ticketNumberingCheck'); if(nChk) nChk.disabled = false;
+  const nBox = document.getElementById('ticketNumberingBox'); if(nBox) nBox.classList.remove('is-disabled');
 }
 function applyAllConditionalGroups(){
   Object.keys(CONDITIONAL_GROUPS).forEach(applyConditionalGroup);
@@ -991,29 +1067,8 @@ function applyContractPackageSideToggle(){
 
 }
 
-// ---- progress (칸 단위가 아닌 항목 단위로 집계) ----
-function isFieldItemFilled(item){
-  const radios = item.querySelectorAll('input[type=radio]');
-  if(radios.length){
-    const names = new Set(Array.from(radios).map(r=>r.name));
-    for(const n of names){
-      if(!form.querySelector(`input[name="${CSS.escape(n)}"]:checked`)) return false;
-    }
-    return true;
-  }
-  const inputs = item.querySelectorAll('input[type=text],input[type=tel],input[type=time],input[type=date],input[type=email],input[type=hidden],textarea');
-  if(!inputs.length) return false;
-  return Array.from(inputs).some(el=>!el.disabled && el.value.trim() !== '');
-}
-// 항목 내 모든 입력이 비활성화 상태인지 확인 (진척률 계산에서 제외하기 위함)
-function isFieldFullyDisabled(item){
-  const radios = item.querySelectorAll('input[type=radio]');
-  if(radios.length) return Array.from(radios).every(r=>r.disabled);
-  const inputs = item.querySelectorAll('input[type=text],input[type=tel],input[type=time],input[type=date],input[type=email],input[type=hidden],textarea');
-  if(!inputs.length) return true;
-  return Array.from(inputs).every(el=>el.disabled);
-}
-// ---- 하객 안내사항 '소인 식권' ← 식권 운영의 '소인 식권의 나이 기준' 자동 반영 ----
+// ---- progress & 제출 검증 (항목 단위로 집계) ----
+// 하객 안내사항 '소인 식권' ← 식권 운영의 '소인 식권의 나이 기준' 자동 반영
 function syncChildTicketInfo(){
   const src = form.querySelector('input[name="child_ticket_age"]');
   const dst = document.getElementById('infoChildTicket');
@@ -1021,45 +1076,134 @@ function syncChildTicketInfo(){
 }
 form.addEventListener('input', syncChildTicketInfo);
 
+const BLOCKING_RADIOS = { photo_consent:'비동의' };   // 이 값을 고르면 제출 불가(동의 영역)
+const TEXT_SEL = 'input[type=text],input[type=tel],input[type=time],input[type=date],input[type=email],input[type=hidden],textarea';
+
+function isElHidden(el){
+  for(let n=el; n && n!==form; n=n.parentElement){
+    if(n.style && n.style.display === 'none') return true;
+  }
+  return false;
+}
+// 항목 내 모든 입력이 비활성화(또는 숨김) 상태인지 확인 (진척률 계산에서 제외하기 위함)
+function isFieldFullyDisabled(item){
+  const radios = Array.from(item.querySelectorAll('input[type=radio]'));
+  if(radios.length) return radios.every(r=>r.disabled || isElHidden(r));
+  const inputs = Array.from(item.querySelectorAll(TEXT_SEL));
+  if(!inputs.length) return true;
+  return inputs.every(el=>el.disabled || isElHidden(el));
+}
+function inputDisplayName(el){
+  if(el.type === 'hidden') return '시·분 선택';
+  if(el.type === 'tel') return '연락처';
+  const f = el.closest('.field');
+  const fl = f && f.querySelector(':scope > .flabel');
+  if(fl && fl !== el.closest('.field > .flabel') && f.querySelectorAll(TEXT_SEL).length === 1) return fl.textContent.trim();
+  return (el.placeholder || '').replace(/\s*\(.*$/, '').trim() || '내용';
+}
+function itemLabel(item){
+  const l = item.querySelector('.flabel, .ilabel');
+  let text = l ? l.textContent.trim() : '';
+  let n = item;
+  if(n.parentElement && n.parentElement.classList.contains('row2')) n = n.parentElement;
+  const prev = n.previousElementSibling;
+  if(prev && prev.matches && prev.matches('label.flabel') && !item.contains(prev)) text = prev.textContent.trim() + ' ' + text;
+  if(!text && item.querySelector('input[name="relation_type"]')) text = '하객 응대 관계 설정';
+  return text || '(항목)';
+}
+// 항목 1개의 작성 상태: {skip} 또는 {filled, blocked, detail}
+function evalFieldItem(item){
+  if(isElHidden(item) || item.hasAttribute('data-optional') || isFieldFullyDisabled(item)) return {skip:true};
+  const radios = Array.from(item.querySelectorAll('input[type=radio]'));
+  if(radios.length){
+    const names = Array.from(new Set(radios.map(r=>r.name)));
+    for(const n of names){
+      const group = radios.filter(r=>r.name===n);
+      if(group.every(r=>r.disabled || isElHidden(r))) continue;
+      const checked = form.querySelector(`input[name="${CSS.escape(n)}"]:checked`);
+      if(!checked) return {filled:false, detail:'선택'};
+      if(BLOCKING_RADIOS[n] === checked.value) return {filled:false, blocked:true, detail:'동의하지 않으면 제출할 수 없어요'};
+      if(checked.value === '기타'){
+        const etc = item.querySelector('.etc-input input');
+        if(etc && !etc.disabled && etc.value.trim() === '') return {filled:false, detail:'기타 내용 입력'};
+      }
+    }
+    const nested = Array.from(item.querySelectorAll('input[type=text],input[type=tel],input[type=date],input[type=email],textarea'))
+      .filter(el=>!el.disabled && !el.closest('.etc-input') && !isElHidden(el) && !el.closest('[data-optional]'));
+    const empties = nested.filter(el=>el.value.trim() === '');
+    if(empties.length) return {filled:false, detail: empties.map(inputDisplayName).join(', ') + ' 입력'};
+    return {filled:true};
+  }
+  const inputs = Array.from(item.querySelectorAll(TEXT_SEL)).filter(el=>!el.disabled && !isElHidden(el));
+  if(!inputs.length) return {filled:false};
+  const empties = inputs.filter(el=>el.value.trim() === '');
+  if(empties.length){
+    return {filled:false, detail: (inputs.length > 1 ? empties.map(inputDisplayName).join(', ') + ' 입력' : '')};
+  }
+  return {filled:true};
+}
+function secInfoOf(el){
+  const sec = el.closest('.section');
+  if(!sec) return {num:'', title:''};
+  const numEl = sec.querySelector('.sec-num'), titleEl = sec.querySelector('.sec-title');
+  return { num: numEl ? numEl.textContent.trim() : '', title: titleEl ? titleEl.textContent.trim() : '' };
+}
+// 전체 항목 평가: 진척률과 '제출하기' 검증이 같은 기준을 사용
+function evaluateForm(){
+  const entries = [];
+  function push(el, label, res){
+    if(res.skip) return;
+    const si = secInfoOf(el);
+    entries.push({ el, label, secNum: si.num, secTitle: si.title, filled: !!res.filled, blocked: !!res.blocked, detail: res.detail || '' });
+  }
+  // 1) 일반 입력 항목 (다른 .field 안에 중첩된 항목은 상위 항목 1개로만 집계)
+  const topFields = Array.from(form.querySelectorAll('.field')).filter(f => !f.parentElement.closest('.field'));
+  const infoRows = Array.from(form.querySelectorAll('.info-row'));
+  [...topFields, ...infoRows].forEach(item=> push(item, itemLabel(item), evalFieldItem(item)));
+
+  // 2) 식권 사전 넘버링 확인
+  const nChk = document.getElementById('ticketNumberingCheck');
+  const noTk = form.querySelector('input[name="ticket_prepared"]:checked');
+  if(nChk && !(noTk && noTk.value.indexOf('식권을 사용하지') === 0)){
+    push(document.getElementById('ticketNumberingBox'), '식권 사전 넘버링 후 전달 확인', { filled:nChk.checked, detail:'체크해서 확인' });
+  }
+  // 3) VIP 명단 표 (VIP 명단 '있음'일 때: 1명 이상, 작성한 행은 성함·관계·지급 식권 수량 필수 / 연락처는 선택)
+  const vy = form.querySelector('input[name="vip_yn"]:checked');
+  const vipBody = document.getElementById('vipBody');
+  if(vy && vy.value === '있음' && vipBody){
+    let any = false; const bad = [];
+    Array.from(document.querySelectorAll('#vipTbody tr')).forEach((tr,i)=>{
+      const ins = tr.querySelectorAll('input'); if(ins.length < 4) return;
+      const nm = ins[0].value.trim(), rl = ins[1].value.trim(), ct = ins[2].value.trim(), mm = ins[3].value.trim();
+      if(nm || rl || ct || mm){ any = true; if(!(nm && rl && mm)) bad.push(i+1); }
+    });
+    push(vipBody, 'VIP 명단', { filled: any && !bad.length, detail: !any ? '1명 이상 작성' : bad.join(', ') + '번째 행의 성함·관계·지급 식권 수량 입력' });
+  }
+  // 4) 동의 영역 (동의함만 통과 / 동의 안함 선택 시 제출 불가)
+  [['privacyAgree','privacyDisagree','개인정보 활용 동의'],['finalAgree','finalDisagree','동의 및 확인']].forEach(([aId,dId,lab])=>{
+    const a = document.getElementById(aId), d = document.getElementById(dId);
+    if(!a) return;
+    const blocked = !!(d && d.checked);
+    push(a.closest('.agree-box') || a, lab, { filled: a.checked, blocked, detail: blocked ? '동의하지 않으면 제출할 수 없어요' : '동의함 체크' });
+  });
+  entries.sort((x,y)=> (x.el === y.el) ? 0 : (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  return entries;
+}
+
 function updateProgress(){
   syncChildTicketInfo();
-  const allFields = Array.from(form.querySelectorAll('.field'));
-  // 다른 .field 안에 중첩된 항목(예: 계좌/답례품 상세)은 상위 항목 1개로만 집계
-  const topFields = allFields.filter(f => !f.parentElement.closest('.field'));
-  const infoRows = Array.from(form.querySelectorAll('.info-row'));
-  const items = [...topFields, ...infoRows];
-
-  function getSectionInfo(el){
-    const sec = el.closest('.section');
-    if(!sec) return null;
-    const numEl = sec.querySelector('.sec-num');
-    const titleEl = sec.querySelector('.sec-title');
-    return { num: numEl ? numEl.textContent.trim() : null, title: titleEl ? titleEl.textContent.trim() : '' };
-  }
-
-  const sectionStats = {}; // num -> {title, total, filled}
-  function addStat(info, filled){
-    if(!info || !info.num) return;
-    if(!sectionStats[info.num]) sectionStats[info.num] = { title: info.title, total:0, filled:0 };
-    sectionStats[info.num].total++;
-    if(filled) sectionStats[info.num].filled++;
-  }
-
+  const entries = evaluateForm();
+  const sectionStats = {}; // num -> {title,total,filled}
   let overallTotal = 0, overallFilled = 0;
-  items.forEach(item=>{
-    if(isFieldFullyDisabled(item)) return; // 비활성화된 항목은 진척률 계산에서 제외
-    const filled = isFieldItemFilled(item);
-    overallTotal++;
-    if(filled) overallFilled++;
-    addStat(getSectionInfo(item), filled);
+  entries.forEach(e=>{
+    overallTotal++; if(e.filled) overallFilled++;
+    if(!e.secNum) return;
+    const st = sectionStats[e.secNum] || (sectionStats[e.secNum] = { title: e.secTitle, total:0, filled:0 });
+    st.total++; if(e.filled) st.filled++;
   });
-
-  // 최종 동의(14. 동의 및 확인) 반영
-  const agreeEl = document.getElementById('finalAgree');
-  const agreed = agreeEl.checked;
-  overallTotal++;
-  if(agreed) overallFilled++;
-  addStat(getSectionInfo(agreeEl), agreed);
+  // 작성 완료된 항목의 '미입력' 표시 해제
+  const stillMissing = new Set(entries.filter(e=>!e.filled).map(e=>e.el));
+  document.querySelectorAll('.is-missing').forEach(el=>{ if(!stillMissing.has(el)) el.classList.remove('is-missing'); });
 
   const pct = overallTotal ? Math.round((overallFilled/overallTotal)*100) : 0;
   document.getElementById('progressFill').style.width = pct+'%';
@@ -1076,6 +1220,59 @@ function updateProgress(){
     }).join('');
   }
 }
+// ---- 동의함 / 동의 안함 (둘 중 하나만 체크) ----
+function pairCheckbox(aId, dId){
+  const a = document.getElementById(aId), d = document.getElementById(dId);
+  if(!a || !d) return;
+  a.addEventListener('change', ()=>{ if(a.checked) d.checked = false; });
+  d.addEventListener('change', ()=>{
+    if(d.checked){ a.checked = false; showToast('동의하지 않으시면 설정서를 제출할 수 없습니다.'); }
+  });
+}
+pairCheckbox('privacyAgree','privacyDisagree');
+pairCheckbox('finalAgree','finalDisagree');
+
+// ---- 제출 시 미입력/미동의 항목 팝업 ----
+function showMissingModal(missing){
+  let ov = document.getElementById('missingOverlay');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.id = 'missingOverlay'; ov.className = 'mm-overlay';
+    ov.innerHTML = '<div class="mm-card" role="dialog" aria-modal="true"><div class="mm-title"></div><div class="mm-sub"></div><div class="mm-warn" style="display:none;"></div><div class="mm-list"></div><div class="mm-actions"><button type="button" class="mm-btn">입력하러 가기</button></div></div>';
+    document.body.appendChild(ov);
+  }
+  const card = ov.querySelector('.mm-card');
+  card.querySelector('.mm-title').textContent = '아직 작성하지 않은 항목이 있어요';
+  card.querySelector('.mm-sub').textContent = `총 ${missing.length}개 항목을 입력(선택)한 뒤 다시 제출해 주세요. 표시된 항목은 화면에서 빨간 테두리로 안내됩니다.`;
+  const warn = card.querySelector('.mm-warn');
+  const hasBlocked = missing.some(m=>m.blocked);
+  warn.style.display = hasBlocked ? '' : 'none';
+  warn.textContent = hasBlocked ? '※ 동의하지 않는 항목이 있으면 설정서를 제출할 수 없습니다.' : '';
+  const list = card.querySelector('.mm-list'); list.innerHTML = '';
+  let lastSec = null;
+  missing.forEach(m=>{
+    const secKey = m.secNum + m.secTitle;
+    if(secKey !== lastSec){
+      const h = document.createElement('div'); h.className = 'mm-sec'; h.textContent = (m.secNum ? m.secNum + '. ' : '') + m.secTitle; list.appendChild(h);
+      lastSec = secKey;
+    }
+    const it = document.createElement('div'); it.className = 'mm-item'; it.textContent = m.label;
+    if(m.detail){ const sm = document.createElement('small'); sm.textContent = ' — ' + m.detail; it.appendChild(sm); }
+    list.appendChild(it);
+  });
+  const close = ()=>{
+    ov.classList.remove('show');
+    missing.forEach(m=> m.el.classList.add('is-missing'));
+    const first = missing[0].el;
+    first.scrollIntoView({behavior:'smooth', block:'center'});
+    const focusEl = first.querySelector('input:not([disabled]):not([type=radio]):not([type=checkbox]):not([type=hidden]), select');
+    if(focusEl && focusEl.type !== 'hidden') setTimeout(()=>{ try{ focusEl.focus({preventScroll:true}); }catch(e){} }, 400);
+  };
+  ov.querySelector('.mm-btn').onclick = close;
+  ov.onclick = (ev)=>{ if(ev.target === ov) close(); };
+  ov.classList.add('show');
+}
+
 form.addEventListener('input', updateProgress);
 form.addEventListener('change', updateProgress);
 applyAllConditionalGroups();
@@ -1123,6 +1320,8 @@ function label(name){
     emg_1_relation:'비상연락 1순위 - 관계', emg_1_name:'비상연락 1순위 - 성함', emg_1_phone:'비상연락 1순위 - 연락처',
     emg_2_relation:'비상연락 2순위 - 관계', emg_2_name:'비상연락 2순위 - 성함', emg_2_phone:'비상연락 2순위 - 연락처',
     photo_consent:'서비스 전 과정 촬영 동의',
+    bag_helper_yn:'가방순이 동행 여부', bag_helper_name:'가방순이 - 성함', bag_helper_relation:'가방순이 - 신부님과의 관계', bag_helper_phone:'가방순이 - 연락처',
+    ticket_numbering_check:'식권 사전 넘버링 후 전달 확인', privacy_agree:'개인정보 활용 동의',
     contractor_name:'계약자 성함'
   };
   return map[name] || name;
@@ -1131,16 +1330,17 @@ function label(name){
 const SECTIONS = [
   ['01. 예식 기본정보',['groom_name','bride_name','groom_phone','bride_phone','contract_package','contract_half_side','wedding_date','wedding_time','venue_region','venue_name','hall_name','groom_guest_count','bride_guest_count']],
   ['02. 양가 정보',['groom_side_name','bride_side_name']],
-  ['03. 관계 설정',['agency_awareness','relation_type','relation_type_etc']],
+  ['03. 관계 설정',['agency_awareness','relation_type','relation_type_etc','bag_helper_yn','bag_helper_name','bag_helper_relation','bag_helper_phone']],
   ['04. 축의금 정리방식',['money_op','transfer_yn','groom_account','bride_account','refund_way','refund_way_etc']],
-  ['05. 식권 운영 및 제작 서비스',['ticket_prepared','ticket_order_apply','ticket_order_qty','ticket_design_pref','ticket_adult_groom','ticket_child_groom','ticket_adult_bride','ticket_child_bride','ticket_deliverer_relation','ticket_deliverer_name','ticket_deliverer_phone','mobile_invitation_url','ticket_cross_use','ticket_out_way','ticket_out_place','child_ticket_age','child_to_adult_ticket','ticket_paid_way','ticket_paid_way_etc']],
+  ['05. 식권 운영 및 제작 서비스',['ticket_prepared','ticket_order_apply','ticket_order_qty','ticket_design_pref','ticket_numbering_check','ticket_adult_groom','ticket_child_groom','ticket_adult_bride','ticket_child_bride','ticket_deliverer_relation','ticket_deliverer_name','ticket_deliverer_phone','mobile_invitation_url','ticket_cross_use','ticket_out_way','ticket_out_place','child_ticket_age','child_to_adult_ticket','ticket_paid_way','ticket_paid_way_etc']],
   ['06. 답례품',['gift_yn','gift_type','gift_place','gift_target','gift_criteria','gift_script']],
   ['07. 하객 안내사항',['info_parking_way','info_parking_time','info_atm','info_hall','info_bride_room','info_meal_time','info_child_ticket']],
   ['09. 축의금 인계',['handover_relation_groom','handover_name_groom','handover_phone_groom','handover_relation_bride','handover_name_bride','handover_phone_bride']],
   ['10. 당일 일정',['sch_mw_arrive']],
   ['11. 긴급상황 대응',['emg_1_relation','emg_1_name','emg_1_phone','emg_2_relation','emg_2_name','emg_2_phone']],
   ['12. 사진 및 영상촬영',['photo_consent']],
-  ['13. 동의 및 확인',['contractor_name']]
+  ['13. 개인정보 활용 동의',['privacy_agree']],
+  ['14. 동의 및 확인',['contractor_name']]
 ];
 
 function buildSummary(){
@@ -1217,6 +1417,7 @@ function syncSchArriveHidden(){
 });
 syncSchArriveHidden();
 
+const CONSENT_CHECKBOXES = ['ticket_numbering_check','privacy_agree','privacy_disagree','final_disagree'];
 function collectFormData(){
   const data = {};
   form.querySelectorAll('input[type=text],input[type=tel],input[type=time],input[type=date],input[type=email],input[type=hidden],textarea').forEach(el=>{
@@ -1229,6 +1430,7 @@ function collectFormData(){
     if(checked) data[name] = checked.value;
   });
   data.final_agree = form.querySelector('[name=final_agree]').checked;
+  CONSENT_CHECKBOXES.forEach(n=>{ const el = form.querySelector(`[name="${n}"]`); if(el) data[n] = el.checked; });
   data.vip_name = Array.from(form.querySelectorAll('[name="vip_name[]"]')).map(el=>el.value);
   data.vip_relation = Array.from(form.querySelectorAll('[name="vip_relation[]"]')).map(el=>el.value);
   data.vip_contact = Array.from(form.querySelectorAll('[name="vip_contact[]"]')).map(el=>el.value);
@@ -1290,7 +1492,7 @@ function restoreFormData(providedData){
   }
 
   Object.keys(data).forEach(name=>{
-    if(['final_agree','vip_name','vip_relation','vip_contact','vip_memo'].includes(name)) return;
+    if(['final_agree','vip_name','vip_relation','vip_contact','vip_memo', ...CONSENT_CHECKBOXES].includes(name)) return;
     const el = form.querySelector(`[name="${CSS.escape(name)}"]`);
     if(!el) return;
     if(el.type === 'radio'){
@@ -1301,6 +1503,7 @@ function restoreFormData(providedData){
     }
   });
   if(data.final_agree) form.querySelector('[name=final_agree]').checked = true;
+  CONSENT_CHECKBOXES.forEach(n=>{ if(n in data){ const el = form.querySelector(`[name="${n}"]`); if(el) el.checked = !!data[n]; } });
 
   // 예식 시작시간(24시간제 시·분 select)을 저장된 값으로 복원
   if(data.wedding_time){
@@ -1450,16 +1653,10 @@ function submitContract(){
 
 document.getElementById('submitContractBtn').addEventListener('click', async () => {
 
-    const agreed = form.querySelector('[name=final_agree]').checked;
-
-    if (!agreed) {
-        showToast('먼저 "동의함"에 체크해주세요.');
-        form.querySelector('[name=final_agree]')
-            .closest('.section')
-            .scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
+    // 미입력·미동의 항목이 있으면 팝업으로 안내하고 제출 중단
+    const missing = evaluateForm().filter(e => !e.filled);
+    if (missing.length) {
+        showMissingModal(missing);
         return;
     }
 
